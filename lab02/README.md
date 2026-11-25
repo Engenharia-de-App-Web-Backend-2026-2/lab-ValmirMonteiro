@@ -16,6 +16,7 @@ docker run -d --name container-portas -p 9090:4000 api-node-classroom:1.1
 
 - **Evidência (Print ou Saída do Terminal) do acesso em `http://localhost:9090`:**
 ![](/lab02/assets/passo01.png)
+
 ---
 
 ## 🎯 Passo 2: Variáveis de Ambiente (Configuração Dinâmica)

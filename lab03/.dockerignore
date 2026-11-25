@@ -1,0 +1,10 @@
+# Dependências locais
+node_modules
+npm-debug.log
+
+# Arquivos de ambiente de desenvolvimento
+.env
+
+# Arquivos e pastas de dados locais (Volumes)
+aviso.txt
+dados/
