@@ -6,6 +6,7 @@
 
 ## Etapa 1: Persistência em Camadas e Docker Compose
 - **Saída do `GET /api/status`:**
+
 ![](/lab03/assets/etapa1-1.png)
 - **Saídas de múltiplas requisições em `GET /api/access`:**
 ![](/lab03/assets/etapa1-2.png)
