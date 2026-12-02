@@ -122,6 +122,7 @@ Saída da execução de `node scripts/generate-batch.js`:
 ```
 
 **Logs da troca simultânea de mensagens:**
+
 ![](./evidencias/Etapa2-3.png)
 ![](./evidencias/Etapa2-4.png)
 
