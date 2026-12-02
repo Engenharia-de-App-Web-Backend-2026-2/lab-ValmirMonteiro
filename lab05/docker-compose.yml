@@ -1,0 +1,24 @@
+services:
+  servico-inventario:
+    build: ./servico-inventario
+    container_name: servico-inventario
+    ports:
+      - "50051:50051"
+    networks:
+      - microsservicos-network
+
+  servico-pedidos:
+    build: ./servico-pedidos
+    container_name: servico-pedidos
+    ports:
+      - "3000:3000"
+    environment:
+      - INVENTORY_HOST=servico-inventario:50051
+    depends_on:
+      - servico-inventario
+    networks:
+      - microsservicos-network
+
+networks:
+  microsservicos-network:
+    driver: bridge

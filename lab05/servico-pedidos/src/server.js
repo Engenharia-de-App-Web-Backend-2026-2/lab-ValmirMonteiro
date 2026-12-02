@@ -17,6 +17,14 @@ app.get('/orders/updates/:category', (req, res) => {
   orderController.getOrderUpdates(req, res);
 });
 
+app.post('/orders/batch-update', (req, res) => {
+  orderController.batchUpdate(req, res);
+});
+
+app.post('/orders/live', (req, res) => {
+  orderController.liveOrders(req, res);
+});
+
 // Rota de teste
 app.get('/', (req, res) => {
   res.status(200).json({
