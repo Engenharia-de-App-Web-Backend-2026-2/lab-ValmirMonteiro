@@ -133,43 +133,75 @@ Saída da execução de `node scripts/generate-batch.js`:
 Cole abaixo o trecho final dos logs confirmando que ambos os contêineres subiram sem erros e se conectaram à rede `grpc-net`:
 
 ```text
-[Colar aqui os logs do docker compose up --build]
+Attaching to servico-inventario, servico-pedidos
+servico-inventario  | Servidor de Inventário gRPC rodando na porta 50051
+servico-inventario  | (node:1) DeprecationWarning: Calling start() is no longer necessary. It can be safely omitted.
+servico-inventario  | (Use `node --trace-deprecation ...` to show where the warning was created)
+servico-pedidos     | Servidor rodando em http://localhost:3000
 ```
 
 ### 3.2 Contêineres Ativos (`docker compose ps`)
 Cole a saída completa do comando `docker compose ps` evidenciando os 2 contêineres em execução (`servico-inventario` e `servico-pedidos`):
 
 ```text
-[Colar aqui a saída do comando: docker compose ps]
+servico-inventario   lab05-servico-inventario   "docker-entrypoint.s…"   servico-inventario   About a minute ago   Up About a minute   0.0.0.0:50051->50051/tcp, [::]:50051->50051/tcp
+
+servico-pedidos      lab05-servico-pedidos      "docker-entrypoint.s…"   servico-pedidos      About a minute ago   Up About a minute   0.0.0.0:3000->3000/tcp, [::]:3000->3000/tcp
 ```
 
 ### 3.3 Revalidação das 4 Rotas em Contêineres (`http://localhost:3000`)
 Marque e anexe a evidência (print ou saída de terminal/curl) comprovando que a comunicação gRPC ocorreu entre os contêineres (`servico-pedidos` ➔ `servico-inventario:50051`):
 
 - [ ] `POST /orders` (Unary)
+![](./evidencias/Etapa3-1.png)
 - [ ] `GET /orders/updates/:category` (Server Streaming)
+![](./evidencias/Etapa3-2.png)
 - [ ] `POST /orders/batch-update` (Client Streaming — 1.000 itens)
+![](./evidencias/Etapa3-3.png)
 - [ ] `POST /orders/live` (Bidirectional Streaming)
+![](./evidencias/Etapa3-4.png)
 
 ```text
-[Colar aqui os logs do docker compose logs comprovando as chamadas gRPC entre os contêineres]
+servico-inventario
+[gRPC] Verificando estoque para o produto: PROD-0001
+[gRPC] Iniciando stream para categoria: eletronicos
+
+servico-pedidos   
+[Service] Atualização recebida (eletronicos): prod-0 - Atualizado
+[Service] Atualização recebida (eletronicos): prod-1 - Atualizado
+[Service] Atualização recebida (eletronicos): prod-2 - Atualizado
+[Service] Atualização recebida (eletronicos): prod-3 - Atualizado
+[Service] Atualização recebida (eletronicos): prod-4 - Atualizado
+[Service] Stream finalizada. Total de eventos: 5
+[Service] 100 produtos enviados para o inventário...
+[Service] 200 produtos enviados para o inventário...
+[Service] 300 produtos enviados para o inventário...
+[Service] 400 produtos enviados para o inventário...
+[Service] 500 produtos enviados para o inventário...
+[Service] 600 produtos enviados para o inventário...
+[Service] 700 produtos enviados para o inventário...
+[Service] 800 produtos enviados para o inventário...
+[Service] 900 produtos enviados para o inventário...
+[Service] 1000 produtos enviados para o inventário...
+
+servico-inventario
+[gRPC] Recebendo lote de atualizações de estoque...
+[gRPC] 100 itens processados...
+[gRPC] 200 itens processados...
+[gRPC] 300 itens processados...
+[gRPC] 400 itens processados...
+[gRPC] 500 itens processados...
+[gRPC] 600 itens processados...
+[gRPC] 700 itens processados...
+[gRPC] 800 itens processados...
+[gRPC] 900 itens processados...
+[gRPC] 1000 itens processados...
+[gRPC] Lote finalizado. Total processado: 1000
+[gRPC] Stream bidirecional de pedidos iniciada
+[gRPC] Pedido recebido: ORD-1 - PROD-0001 (qtd: 2)
+[gRPC] Stream bidirecional finalizada pelo cliente
+
+servico-pedidos   
+[Service] Resposta ao vivorecebida (ORD-1): APROVADO
+[Service] Stream bidirecional finalizada. Total de respostas: 1
 ```
-
-*(Opcional) Print da validação em contêiner:*
-`![Evidência Docker Compose](./evidencias/etapa3-docker.png)`
-
----
-
-## Checklist Final de Entrega
-
-- [ ] `inventory.proto` atualizado com os 4 métodos RPC
-- [ ] `servico-inventario/` sem a pasta `node_modules` e com `Dockerfile` próprio
-- [ ] `servico-pedidos/` sem a pasta `node_modules` e com `Dockerfile` próprio
-- [ ] `docker-compose.yml` na raiz da pasta da atividade
-- [ ] `EVIDENCIAS.md` completamente preenchido e commitado na branch principal
-
----
-
-## Observações / Dificuldades Encontradas *(Opcional)*
-
-`[Descreva brevemente algum problema enfrentado durante o desenvolvimento ou na configuração do Docker/gRPC e como você o resolveu.]`

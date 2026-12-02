@@ -5,7 +5,7 @@ services:
     ports:
       - "50051:50051"
     networks:
-      - microsservicos-network
+      - grpc-net
 
   servico-pedidos:
     build: ./servico-pedidos
@@ -17,8 +17,8 @@ services:
     depends_on:
       - servico-inventario
     networks:
-      - microsservicos-network
+      - grpc-net
 
 networks:
-  microsservicos-network:
+  grpc-net:
     driver: bridge
